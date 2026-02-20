@@ -1,0 +1,51 @@
+<script>
+const rejectBtn = document.getElementById("reject");
+const acceptBtn = document.getElementById("accept");
+const message = document.getElementById("responseMessage");
+
+let clickCount = 0;
+
+const rejectMessages = [
+    "btau k adda na kro veer ji 😒",
+    "Oye itni jaldi kya hai 😅",
+    "Trip se bhaag rahe ho kya? 😏",
+    "Dosti me itna attitude theek nahi 😌",
+    "Button pakad ke dikhao zara 😂",
+    "Rishikesh bula raha hai... aur tum mana kar rahe ho? 🌊",
+    "Last try tha ye... soch lo phir 👀"
+];
+
+rejectBtn.addEventListener("mouseover", moveButton);
+
+rejectBtn.addEventListener("click", function() {
+    if (clickCount < rejectMessages.length) {
+        showMessage(rejectMessages[clickCount]);
+    } else {
+        showMessage("Ab bas bhi karo 😭 Accept hi kar do.");
+    }
+
+    clickCount++;
+    moveButton();
+});
+
+function moveButton() {
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - rejectBtn.clientWidth;
+    const maxY = container.clientHeight - rejectBtn.clientHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    rejectBtn.style.left = randomX + "px";
+    rejectBtn.style.top = randomY + "px";
+}
+
+function showMessage(text) {
+    message.innerHTML = text;
+    message.style.opacity = "1";
+}
+
+acceptBtn.addEventListener("click", () => {
+    showMessage("Ye hui na baat 😌✨");
+});
+</script>
